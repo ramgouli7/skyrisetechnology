@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyrise Technology | Digital Marketing Agency</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d1c;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0c1428;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 8% 60px;
+    background:
+    radial-gradient(circle at 80% 40%, #123c70, transparent 40%),
+    #080d1c;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #b8c5d8;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #38bdf8;
+    color: #07111f;
+    padding: 14px 28px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.section-title span {
+    color: #38bdf8;
+}
+
+.section-title p {
+    color: #aab6c9;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #b8c5d8;
+    margin-bottom: 20px;
+}
+
+.about-box {
+    background: #111d35;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #243a5e;
+}
+
+.about-box h3 {
+    color: #38bdf8;
+    font-size: 28px;
+}
+
+.services {
+    background: #0c1428;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: #111d35;
+    padding: 30px;
+    border-radius: 12px;
+    transition: .3s;
+    border: 1px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+}
+
+.service-card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    margin-bottom: 12px;
+    color: #38bdf8;
+}
+
+.service-card p {
+    color: #b8c5d8;
+    font-size: 14px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.why-card {
+    padding: 25px;
+    background: #111d35;
+    border-radius: 12px;
+}
+
+.why-card h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: #b8c5d8;
+}
+
+.portfolio {
+    background: #0c1428;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project {
+    background: #111d35;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #243a5e;
+}
+
+.project h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #b8c5d8;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-container p {
+    color: #b8c5d8;
+    margin-bottom: 25px;
+}
+
+form {
+    display: grid;
+    gap: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #294365;
+    border-radius: 7px;
+    background: #111d35;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+button {
+    padding: 15px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    background: #050914;
+    padding: 30px 8%;
+    text-align: center;
+    color: #9aabc3;
+}
+
+footer span {
+    color: #38bdf8;
+}
+
+@media(max-width: 768px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0c1428;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid,
+    .why-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SKYRISE.</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#services" onclick="closeMenu()">Services</a>
+        <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>
+            Grow Your Business With
+            <span>Digital Marketing</span>
+        </h1>
+
+        <p>
+            We help businesses build a powerful online presence,
+            reach the right audience and achieve sustainable growth
+            through innovative digital marketing solutions.
+        </p>
+
+        <a href="#contact" class="btn">Get Started →</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about">
+
+        <div>
+            <h2>About <span style="color:#38bdf8">Skyrise Technology</span></h2>
+
+            <p>
+                Skyrise Technology Pvt. Ltd. is a technology and
+                digital solutions company focused on helping
+                businesses grow in the digital world.
+            </p>
+
+            <p>
+                We combine creativity, technology and marketing
+                strategies to deliver meaningful digital experiences
+                and business growth.
+            </p>
+
+            <a href="#services" class="btn">Explore Services</a>
+        </div>
+
+        <div class="about-box">
+            <h3>Our Mission</h3>
+            <p>
+                To empower businesses through innovative digital
+                marketing strategies, creative solutions and
+                technology-driven growth.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+
+    <div class="section-title">
+        <h2>Our <span>Services</span></h2>
+        <p>Complete digital marketing solutions for your business.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="icon">📱</div>
+            <h3>Social Media Marketing</h3>
+            <p>Build your brand and connect with your audience through strategic social media campaigns.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🔍</div>
+            <h3>SEO Optimization</h3>
+            <p>Improve your website visibility and attract more organic traffic from search engines.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🎯</div>
+            <h3>Google Ads</h3>
+            <p>Reach potential customers through targeted advertising and performance campaigns.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🎨</div>
+            <h3>Content Creation</h3>
+            <p>Create engaging visual content, graphics and marketing materials for your brand.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">💻</div>
+            <h3>Website Development</h3>
+            <p>Build modern, responsive and professional websites for your business.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">📊</div>
+            <h3>Digital Analytics</h3>
+            <p>Understand campaign performance through data-driven insights and reporting.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why-us">
+
+    <div class="section-title">
+        <h2>Why Choose <span>Us?</span></h2>
+        <p>Helping your business move forward with confidence.</p>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <h3>Creative Strategy</h3>
+            <p>Smart and creative marketing strategies designed for your business goals.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Expert Solutions</h3>
+            <p>Technology-focused solutions to improve your digital presence.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Growth Focused</h3>
+            <p>Our approach focuses on measurable results and long-term growth.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+
+    <div class="section-title">
+        <h2>Our <span>Work</span></h2>
+        <p>Explore the solutions we can deliver for businesses.</p>
+    </div>
+
+    <div class="project-grid">
+
+        <div class="project">
+            <h3>Social Media Campaign</h3>
+            <p>Brand awareness and audience engagement solutions.</p>
+        </div>
+
+        <div class="project">
+            <h3>Business Website</h3>
+            <p>Modern website design and development solutions.</p>
+        </div>
+
+        <div class="project">
+            <h3>SEO Strategy</h3>
+            <p>Search visibility and organic growth strategies.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <div class="contact-container">
+
+        <div class="section-title">
+            <h2>Let's <span>Connect</span></h2>
+            <p>Have a project in mind? Let's discuss how we can help.</p>
+        </div>
+
+        <form id="contactForm">
+
+            <input type="text" id="name"
+            placeholder="Your Name" required>
+
+            <input type="email" id="email"
+            placeholder="Your Email" required>
+
+            <input type="text" id="subject"
+            placeholder="Subject" required>
+
+            <textarea id="message"
+            placeholder="Tell us about your project..."
+            required></textarea>
+
+            <button type="submit">Send Message →</button>
+
+        </form>
+
+        <p id="response" style="margin-top:15px;"></p>
+
+        <p style="margin-top:25px;">
+            Email: info@skyrisetechnology.com
+        </p>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>SKYRISE <span>TECHNOLOGY</span></h3>
+    <p>Innovating Today, Empowering Tomorrow.</p>
+    <p>© <span id="year"></span> Skyrise Technology Pvt. Ltd. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("active");
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener("submit",
+function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+
+    const mailBody =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        message;
+
+    const mailto =
+        "mailto:info@skyrisetechnology.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(mailBody);
+
+    document.getElementById("response").textContent =
+        "Opening your email application...";
+
+    window.location.href = mailto;
+});
+</script>
+
+</body>
+</html>
